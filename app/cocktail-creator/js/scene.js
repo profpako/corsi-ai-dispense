@@ -41,30 +41,8 @@ function formaBicchiere(id) {
   return BICCHIERI[id] || BICCHIERI.highball;
 }
 
-function percorsoEsterno(id) {
-  const g = formaBicchiere(id);
-  if (g.tipo === "mug") {
-    return poligono(g.topW, g.topY, g.botW, g.botY, 0);
-  }
-  return poligono(g.topW, g.topY, g.botW, g.botY, 0);
-}
-
-function interno(id) {
-  const g = formaBicchiere(id);
-  if (g.tipo === "tumbler" || g.tipo === "mug") {
-    const inset = 5;
-    return {
-      x1: -g.topW / 2 + inset, x2: g.topW / 2 - inset,
-      y1: g.topY + 6, y2: g.botY - 6,
-      cap: g.cap
-    };
-  }
-  const inset = 5;
-  return {
-    x1: -g.topW / 2 + inset, x2: g.topW / 2 - inset,
-    y1: g.topY + 8, y2: g.botY - 4,
-    cap: g.cap
-  };
+function larghezzaA(geo, y) {
+  return geo.topW + (geo.botW - geo.topW) * (y - geo.topY) / (geo.botY - geo.topY);
 }
 
 const VASI = {
@@ -193,44 +171,25 @@ export class Scena {
       el("path", { d: corpo, fill: "url(#metalloGrad)", stroke: "#6f7478", "stroke-width": 2 }, g);
       el("rect", { x: -30, y: 186, width: 60, height: 12, rx: 3, fill: "#c3c9cd", stroke: "#6f7478", "stroke-width": 1.5 }, g);
       el("ellipse", { cx: 0, cy: 186, rx: 30, ry: 5, fill: "#dde2e5", stroke: "#6f7478", "stroke-width": 1.2 }, g);
-      const clip = el("clipPath", { id: "clip-shaker" }, g);
-      el("path", { d: poligono(50, 202, 42, 292, 0), }, clip);
-      info.clip = "url(#clip-shaker)";
-      info.ghiaccio = el("g", {}, g);
-      info.liquidi = el("g", { "clip-path": info.clip }, g);
-      info.guarnizioni = el("g", {}, g);
-      info.geo = { topY: 202, botY: 292, x1: -23, x2: 23, cap: 500 };
+      this.disegnaInterno(g, dove, { topY: 202, botY: 292, topW: 50, botW: 42, cap: 500 });
       el("rect", { x: -9, y: 250, width: 18, height: 2, rx: 1, fill: "#8a6f24", opacity: 0.7 }, g);
     } else if (dove === "mixing") {
       el("path", { d: poligono(56, 190, 44, 296, 0), fill: "url(#vetroGrad)", stroke: "rgba(230,240,245,0.4)", "stroke-width": 2 }, g);
       el("line", { x1: -26, y1: 198, x2: -18, y2: 288, stroke: "rgba(255,255,255,0.16)", "stroke-width": 3 }, g);
-      const clip = el("clipPath", { id: "clip-mixing" }, g);
-      el("path", { d: poligono(50, 196, 40, 290, 0) }, clip);
-      info.clip = "url(#clip-mixing)";
-      info.ghiaccio = el("g", {}, g);
-      info.liquidi = el("g", { "clip-path": info.clip }, g);
-      info.guarnizioni = el("g", {}, g);
-      info.geo = { topY: 196, botY: 290, x1: -21, x2: 21, cap: 500 };
+      this.disegnaInterno(g, dove, { topY: 196, botY: 290, topW: 50, botW: 40, cap: 500 });
     } else if (dove === "blender") {
       el("rect", { x: -38, y: 272, width: 76, height: 26, rx: 5, fill: "#2f3336", stroke: "#565c60", "stroke-width": 1.5 }, g);
       el("circle", { cx: 0, cy: 285, r: 5, fill: COLORE_OTTONE }, g);
       el("path", { d: poligono(62, 164, 54, 272, 0), fill: "url(#vetroGrad)", stroke: "rgba(230,240,245,0.4)", "stroke-width": 2 }, g);
       el("rect", { x: -34, y: 156, width: 68, height: 10, rx: 3, fill: "#3a3f42", stroke: "#565c60", "stroke-width": 1.2 }, g);
-      const clip = el("clipPath", { id: "clip-blender" }, g);
-      el("path", { d: poligono(56, 168, 48, 268, 0) }, clip);
-      info.clip = "url(#clip-blender)";
-      info.ghiaccio = el("g", {}, g);
-      info.liquidi = el("g", { "clip-path": info.clip }, g);
-      info.guarnizioni = el("g", {}, g);
-      info.geo = { topY: 168, botY: 268, x1: -25, x2: 25, cap: 700 };
+      this.disegnaInterno(g, dove, { topY: 168, botY: 268, topW: 56, botW: 48, cap: 700 });
     }
     info.tipo = tipo;
   }
 
   disegnaBicchiere(g, tipo) {
     const geo = formaBicchiere(tipo);
-    const info = this.gruppi.bicchiere;
-    const esterno = percorsoEsterno(tipo);
+    const esterno = poligono(geo.topW, geo.topY, geo.botW, geo.botY, 0);
     if (geo.tipo === "bowl") {
       // stelo e piede
       const stemH = geo.footY - geo.stemTop;
@@ -245,15 +204,24 @@ export class Scena {
     if (tipo === "irish") {
       el("path", { d: `M${geo.topW / 2 - 2},${geo.topY + 16} q20,9 0,42`, fill: "none", stroke: "rgba(230,240,245,0.4)", "stroke-width": 5 }, g);
     }
-    const intr = interno(tipo);
-    const clip = el("clipPath", { id: "clip-bicchiere" }, g);
-    el("path", { d: poligono(intr.x2 - intr.x1, intr.y1, Math.max(10, intr.x2 - intr.x1 - 8), intr.y2, 0) }, clip);
-    info.clip = "url(#clip-bicchiere)";
-    info.ghiaccio = el("g", {}, g);
-    info.liquidi = el("g", { "clip-path": info.clip }, g);
+    const topY = geo.topY + (geo.tipo === "bowl" ? 8 : 6);
+    const botY = geo.botY - (geo.tipo === "bowl" ? 4 : 6);
+    const topW = larghezzaA(geo, topY) - 10;
+    const botW = larghezzaA(geo, botY) - 10;
+    this.disegnaInterno(g, "bicchiere", { topY, botY, topW, botW, cap: geo.cap });
+    this.gruppi.bicchiere.rim = geo.topY;
+  }
+
+  disegnaInterno(g, dove, geo) {
+    const info = this.gruppi[dove];
+    const id = `clip-${dove}`;
+    const clip = el("clipPath", { id }, g);
+    el("path", { d: poligono(geo.topW, geo.topY, geo.botW, geo.botY, 0) }, clip);
+    const ritaglio = { "clip-path": `url(#${id})` };
+    info.ghiaccio = el("g", ritaglio, g);
+    info.liquidi = el("g", ritaglio, g);
     info.guarnizioni = el("g", {}, g);
-    info.geo = { topY: intr.y1, botY: intr.y2, x1: intr.x1, x2: intr.x2, cap: intr.cap };
-    info.rim = geo.topY;
+    info.geo = geo;
   }
 
   // Ridisegna lo stato dei liquidi/ghiaccio/guarnizioni con animazione dei livelli.
@@ -301,7 +269,7 @@ export class Scena {
     const hTot = totale > 0 ? Math.max(10, Math.min(altezza * 0.9, altezza * frazione)) : 0;
 
     info.liquidi.textContent = "";
-    let y = geo.botY - 3;
+    let y = geo.botY;
     const strati = contenitore.liquidi;
     // Il liquido galleggiante va in cima: disegniamo dal fondo, l'ultimo strato addossato alla superficie.
     const alture = [];
@@ -312,9 +280,8 @@ export class Scena {
       const l = strati[i];
       const h = alture[i];
       const yTop = y - h;
-      const larghezza = geo.x2 - geo.x1;
       const attesa = this.statoPrecedente[dove]?.[i];
-      const rect = el("rect", { x: geo.x1, y: yTop, width: larghezza, height: h, fill: l.colore, opacity: l.float ? 0.92 : 0.86 }, info.liquidi);
+      const rect = el("rect", { x: -geo.topW / 2, y: yTop, width: geo.topW, height: h, fill: l.colore, opacity: l.float ? 0.92 : 0.86 }, info.liquidi);
       if (!immediato && attesa != null) {
         this.tweenLivello(rect, attesa, yTop, h);
       }
@@ -323,8 +290,7 @@ export class Scena {
     this.statoPrecedente[dove] = alture;
     // Superficie del liquido: alone chiaro che stacca il livello dal vetro.
     if (totale > 0 && hTot > 8) {
-      const cx = (geo.x1 + geo.x2) / 2;
-      el("ellipse", { cx, cy: geo.botY - 3 - hTot + 1, rx: Math.max(6, (geo.x2 - geo.x1) / 2 - 2), ry: 3, fill: "#ffffff", opacity: 0.16 }, info.liquidi);
+      el("ellipse", { cx: 0, cy: y + 1, rx: larghezzaA(geo, y + 1) / 2 - 2, ry: 3, fill: "#ffffff", opacity: 0.16 }, info.liquidi);
     }
 
     // ghiaccio
@@ -332,10 +298,14 @@ export class Scena {
     if (contenitore.ghiaccio) {
       const tritato = contenitore.ghiaccio === "tritato";
       const n = tritato ? 12 : 4;
-      const superficie = geo.botY - 3 - hTot;
+      // L'ingombro include il bordo e la rotazione dei cubetti.
+      const r = tritato ? 6 : 9;
+      const risalita = geo.botW < 2 * r ? altezza * (2 * r - geo.botW) / (geo.topW - geo.botW) : 0;
+      const fondo = Math.min(geo.botY - r - risalita, y + 22);
       for (let i = 0; i < n; i++) {
-        const cx = geo.x1 + 6 + ((i * 37) % Math.max(10, geo.x2 - geo.x1 - 12));
-        const cy = Math.max(geo.topY + 8, superficie + 4 + ((i * 13) % 18));
+        const cy = Math.max(geo.topY + r, fondo - (i * 13) % 18);
+        const spazio = Math.max(0, larghezzaA(geo, cy + r) / 2 - r);
+        const cx = spazio * (2 * ((i * 37) % 100) / 100 - 1);
         if (tritato) {
           el("path", { d: `M${cx - 3},${cy} l3,-5 l3,5 l-3,4 z`, class: "ghiaccio", opacity: 0.62 }, info.ghiaccio);
         } else {
@@ -536,15 +506,21 @@ export class Scena {
 
   async effettoGhiaccio(dove) {
     const { x } = this.posVaso(dove);
-    const topY = this.topYVaso(dove);
+    const geo = this.gruppi[dove].geo;
+    if (!geo) return;
+    const lato = 10;
+    const caduta = 84;
+    const inizioY = geo.topY - 70;
+    const fondoY = inizioY + caduta + lato + 1;
+    const passo = Math.min(11, (larghezzaA(geo, fondoY) - lato - 2) / 3);
     await this.effetto((g) => {
       for (let i = 0; i < 4; i++) {
-        el("rect", { x: x - 20 + i * 11, y: topY - 70, width: 13, height: 13, rx: 2.5, class: "ghiaccio", opacity: 0.9, "data-i": i }, g);
+        el("rect", { x: x + (i - 1.5) * passo - lato / 2, y: inizioY - (i % 2) * 12, width: lato, height: lato, rx: 2.5, class: "ghiaccio", opacity: 0.9 }, g);
       }
     }, [
       { opacity: 1, transform: "translateY(0)" },
       { opacity: 0.9, transform: "translateY(78px)", offset: 0.75 },
-      { opacity: 0, transform: "translateY(84px)" }
+      { opacity: 0, transform: `translateY(${caduta}px)` }
     ], 700);
   }
 
