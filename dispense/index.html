@@ -66,6 +66,9 @@
     .app-list .card span { color: var(--muted); font-size: .88rem; }
     .footer { border-top: 1px solid var(--line); padding-block: 24px 32px; color: var(--muted); font-size: .82rem; }
     .footer p { margin: 0; }
+    @media (min-width: 1000px) {
+      .presentation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 720px) {
       .container { width: calc(100% - 40px); }
       .header { padding-block: 22px; }
@@ -105,7 +108,15 @@
         <h2 id="titolo-presentazioni">Le presentazioni</h2>
         <p>Scegli il percorso e apri le slide.</p>
       </div>
-      <div class="grid">
+      <div class="grid presentation-grid">
+        <a class="card" href="./ai-dalla-nascita-agli-llm/index.html" aria-labelledby="titolo-origini">
+          <p class="card-label">Lezione introduttiva</p>
+          <h3 id="titolo-origini">Dalle origini agli LLM</h3>
+          <p class="description">Ripercorri la storia dell’intelligenza artificiale, scopri come funzionano i modelli linguistici e valuta le loro risposte con esempi per la didattica.</p>
+          <p class="topics">Storia dell’IA, modelli linguistici, prompt e privacy</p>
+          <div class="card-action" aria-hidden="true"><span>Apri la presentazione</span><span>→</span></div>
+        </a>
+
         <a class="card" href="./lezione-ai-pratica-docenti/index.html" aria-labelledby="titolo-lezione">
           <p class="card-label">Lezione operativa</p>
           <h3 id="titolo-lezione">Dalla chat agli agenti</h3>
