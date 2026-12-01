@@ -30,6 +30,22 @@ jobs:
           cp -a dispense/. "$site/"
           cp -a app "$site/app"
           test -f "$site/index.html"
+          # Let crawlers fetch the pages so they can read the indexing directive.
+          python3 - "$site" <<'PYTHON'
+          import re
+          import sys
+          from pathlib import Path
+
+          directive = b'<meta name="robots" content="noindex, noimageindex">'
+          for page in Path(sys.argv[1]).rglob('*'):
+              if not page.is_file() or page.suffix.lower() not in {'.html', '.htm'}:
+                  continue
+              markup = page.read_bytes()
+              updated, count = re.subn(rb'<head(?:\s[^>]*)?>',
+                                       lambda match: match[0] + b'\n  ' + directive,
+                                       markup, count=1, flags=re.IGNORECASE)
+              page.write_bytes(updated if count else markup + b'\n' + directive + b'\n')
+          PYTHON
       - uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/pages
