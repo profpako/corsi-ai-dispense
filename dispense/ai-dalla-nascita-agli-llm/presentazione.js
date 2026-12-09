@@ -50,7 +50,8 @@
     slides.forEach((slide, number) => { slide.hidden = number !== target; });
     const slide = slides[target];
     slide.querySelector('.web-view').hidden = original;
-    slide.querySelector('.original').hidden = !original;
+    const originalSlide = slide.querySelector('.original');
+    if (originalSlide) originalSlide.hidden = !original;
     index.querySelector('[aria-current]')?.removeAttribute('aria-current');
     indexLinks[target].setAttribute('aria-current', 'location');
     current.textContent = `${target + 1} / ${slides.length}`;
@@ -126,7 +127,7 @@
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   indexButton.addEventListener('click', openIndex);
-  viewButton.addEventListener('click', toggleView);
+  viewButton?.addEventListener('click', toggleView);
   fullscreenButton.addEventListener('click', toggleFullscreen);
   printButton.addEventListener('click', async () => {
     printButton.disabled = true;
@@ -169,7 +170,8 @@
   });
 
   controls.hidden = false;
-  indexButton.hidden = viewButton.hidden = printButton.hidden = false;
+  indexButton.hidden = printButton.hidden = false;
+  if (viewButton) viewButton.hidden = false;
   fullscreenButton.hidden = !document.fullscreenEnabled;
   document.body.classList.add('interactive');
   show(slideFromHash(), { complete: Boolean(location.hash) });

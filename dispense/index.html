@@ -66,9 +66,6 @@
     .app-list .card span { color: var(--muted); font-size: .88rem; }
     .footer { border-top: 1px solid var(--line); padding-block: 24px 32px; color: var(--muted); font-size: .82rem; }
     .footer p { margin: 0; }
-    @media (min-width: 1000px) {
-      .presentation-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
     @media (max-width: 720px) {
       .container { width: calc(100% - 40px); }
       .header { padding-block: 22px; }
@@ -108,7 +105,7 @@
         <h2 id="titolo-presentazioni">Le presentazioni</h2>
         <p>Scegli il percorso e apri le slide.</p>
       </div>
-      <div class="grid presentation-grid">
+      <div class="grid">
         <a class="card" href="./ai-dalla-nascita-agli-llm/index.html" aria-labelledby="titolo-origini">
           <p class="card-label">Lezione introduttiva</p>
           <h3 id="titolo-origini">Dalle origini agli LLM</h3>
@@ -122,6 +119,14 @@
           <h3 id="titolo-lezione">Dalla chat agli agenti</h3>
           <p class="description">Esplora gli strumenti AI per la didattica, progetta materiali e attività inclusive e costruisci i primi flussi di lavoro, dal wiki delle lezioni a Doc2Forms.</p>
           <p class="topics">Prompt, strumenti didattici e progetti agentici</p>
+          <div class="card-action" aria-hidden="true"><span>Apri la presentazione</span><span>→</span></div>
+        </a>
+
+        <a class="card" href="./assistenti-ai-docenti/index.html" aria-labelledby="titolo-assistenti">
+          <p class="card-label">Lezione con laboratorio</p>
+          <h3 id="titolo-assistenti">Assistenti AI per docenti</h3>
+          <p class="description">Scopri quando affidare un compito a Dot o a un altro assistente. Prova attività per la classe e costruisci una scheda con OpenCode e un modello gratuito.</p>
+          <p class="topics">ChatGPT Dot, Claude, Gemini e OpenCode</p>
           <div class="card-action" aria-hidden="true"><span>Apri la presentazione</span><span>→</span></div>
         </a>
 

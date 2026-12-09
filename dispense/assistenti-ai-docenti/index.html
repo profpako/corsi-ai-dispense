@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f8fc">
+    <meta name="description" content="Presentazione per docenti su ChatGPT Dot, assistenti con altri modelli e laboratorio OpenCode con un modello gratuito.">
+    <title>Assistenti AI per docenti · Dot e OpenCode</title>
+    <link rel="stylesheet" href="../ai-dalla-nascita-agli-llm/presentazione.css">
+    <style>
+      .cover-workflow { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+      .cover-workflow .panel { display: grid; gap: 4px; background: #e9edff; }
+      .cover-workflow .panel:nth-child(2) { background: #dcf4f4; }
+      .cover-workflow .panel:nth-child(3) { background: #f0ebff; }
+      .cover-workflow span { color: var(--muted); font-size: .92rem; }
+      .prompt-box { padding: clamp(12px, 2vw, 22px); border: 1px solid var(--line); border-radius: 14px; background: #f7f9ff; }
+      .prompt-box pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font: .9em/1.5 ui-monospace, monospace; }
+      .copy-prompt { margin-top: 8px; border-color: var(--line); color: #234bcc; background: var(--white); }
+      @media print { .copy-prompt { display: none; } .prompt-box { break-inside: avoid; } }
+    </style>
+    <script defer src="../ai-dalla-nascita-agli-llm/presentazione.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#presentazione">Vai alla presentazione</a>
+    <header class="header container">
+      <a class="brand" href="../index.html" aria-label="Torna alla home di AI per docenti">Home</a>
+      <button class="toolbar-button print-button" id="print" type="button" title="Stampa tutte le slide o salva in PDF" hidden>Stampa / PDF</button>
+      <nav aria-label="Comandi della presentazione">
+        <button class="toolbar-button" id="open-index" type="button" aria-haspopup="dialog" aria-controls="indice" title="Indice (I)" hidden><span class="menu-icon" aria-hidden="true">☰</span> Indice</button>
+        <button class="toolbar-button" id="fullscreen" type="button" aria-pressed="false" title="Schermo intero (F)" hidden>Schermo intero</button>
+      </nav>
+    </header>
+    <main class="deck container" id="presentazione" tabindex="-1" aria-label="Presentazione">
+      <article id="slide-1" class="slide cover" data-title="Assistenti AI per docenti" data-steps="0">
+        <div class="web-view">
+          <div class="hero-layout">
+            <div class="hero-copy">
+              <header class="slide-header">
+                <p class="kicker">Formazione e laboratorio per docenti</p>
+                <h1 class="slide-title hero-title" tabindex="-1">Assistenti AI <span>per docenti</span></h1>
+              </header>
+              <div class="intro"><p>Dalla domanda singola al lavoro che continua nel tempo. Una lezione su Dot, Claude, Gemini e OpenCode con esempi da provare.</p></div>
+            </div>
+            <ol class="cover-workflow" aria-label="Fasi di un incarico">
+                <li class="panel"><strong>Il docente affida l’incarico</strong><span>Obiettivo, materiali e confini</span></li>
+                <li class="panel"><strong>L’assistente esegue i passaggi</strong><span>Legge le fonti e prepara una bozza</span></li>
+                <li class="panel"><strong>Il docente verifica il risultato</strong><span>Controlla e decide come usarlo</span></li>
+              </ol>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Apri con un’attività che la classe dei docenti conosce bene: preparare i materiali della settimana. Chiedi quale passaggio vorrebbero delegare e quale decisione terrebbero per sé.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-2" class="slide" data-title="Quando vale la pena delegare?" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Scegliere lo strumento</p>
+            <h2 class="slide-title" tabindex="-1">Quando vale la pena delegare?</h2>
+          </header>
+          <div class="content">
+            <p class="lead">Un assistente come Dot serve quando un lavoro ha più passaggi, cambia nel tempo o richiede di tornare sulle stesse fonti.</p>
+            <div class="columns"><div class="panel"><h3>Una consegna per oggi</h3>
+            <p>Chiedi in chat tre domande di ripasso sull’evaporazione. Rileggile e seleziona quelle utili.</p></div><div class="panel"><h3>Una responsabilità per il mese</h3>
+            <p>Fai preparare una scheda per ogni nuova lezione, applica le tue correzioni e ricevi un aggiornamento quando manca un input.</p></div></div>
+            <p class="callout">Parti da un compito ripetibile e da un risultato facile da controllare.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-3" class="slide" data-title="Come usare questa lezione" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Scegliere lo strumento</p>
+            <h2 class="slide-title" tabindex="-1">Come usare questa lezione</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>15 minuti · Capire</h3>
+            <p>Distinguere chat, assistente personale, automazione e agente che lavora sui file.</p></div><div class="panel"><h3>20 minuti · Dimostrare</h3>
+            <p>Affidare a Dot una prima consegna e una responsabilità con un termine.</p></div><div class="panel"><h3>25 minuti · Costruire</h3>
+            <p>Creare una scheda HTML con OpenCode, verificarla e confrontare gli strumenti.</p></div><div class="panel"><h3>15 minuti · Decidere</h3>
+            <p>Valutare qualità, tempo, rischi e scegliere un primo flusso per la propria materia.</p></div></div>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Proposta da 75 minuti. Per una lezione da 45 minuti, proietta i passaggi OpenCode senza installazione in aula e fai svolgere il laboratorio su carta con la checklist finale.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-4" class="slide" data-title="Modello, assistente e strumenti" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Scegliere lo strumento</p>
+            <h2 class="slide-title" tabindex="-1">Modello, assistente e strumenti</h2>
+          </header>
+          <div class="content">
+            <div class="columns" style="--columns: 3"><div class="panel"><h3>Modello</h3>
+            <p>Interpreta la richiesta e genera testo o istruzioni. Esempi di famiglie: GPT, Claude, Gemini e Qwen.</p></div><div class="panel"><h3>Assistente</h3>
+            <p>Usa il modello insieme al contesto, alle istruzioni e ai permessi. Coordina i passaggi necessari per arrivare al risultato.</p></div><div class="panel"><h3>Strumenti</h3>
+            <p>Consentono azioni come leggere un file, cercare nel web, creare un documento o programmare un controllo.</p></div></div>
+            <p class="callout"><strong>Esempio.</strong> Il modello propone le domande, l’assistente applica il formato del docente e uno strumento salva la scheda nella posizione autorizzata.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-5" class="slide" data-title="Quattro modi di affidare un compito" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Scegliere lo strumento</p>
+            <h2 class="slide-title" tabindex="-1">Quattro modi di affidare un compito</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Chat · Una risposta</h3>
+            <p>«Dammi tre analogie per spiegare la condensazione.»</p></div><div class="panel"><h3>Automazione · Una cadenza</h3>
+            <p>«Ogni venerdì alle 16 ricordami di pubblicare i materiali.»</p></div><div class="panel"><h3>Assistente personale · Una responsabilità</h3>
+            <p>«Segui le schede della mia unità per quattro settimane. Se manca un testo, avvisami e aggiorna il riepilogo.»</p></div><div class="panel"><h3>Agente sui file · Un prodotto</h3>
+            <p>«Leggi questi due file e costruisci una scheda HTML verificabile in una cartella di prova.»</p></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-6" class="slide" data-title="Lo strumento più semplice che basta" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Scegliere lo strumento</p>
+            <h2 class="slide-title" tabindex="-1">Lo strumento più semplice che basta</h2>
+          </header>
+          <div class="content">
+            <ul><li><strong>Una risposta che puoi rileggere subito?</strong> Apri una chat.</li><li><strong>Una regola fissa e un orario?</strong> Usa un promemoria o un’automazione.</li><li><strong>Un lavoro che richiede contesto, eccezioni e aggiornamenti?</strong> Prova un assistente personale.</li><li><strong>Ti servono file modificabili e controllabili?</strong> Apri un agente come OpenCode nella cartella del progetto.</li></ul>
+            <p class="callout">Per voti, decisioni su singoli studenti e comunicazioni ufficiali, mantieni il giudizio e l’invio in mano al docente e usa i canali previsti dall’istituto.</p>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Chiedi un esempio per ogni riga. Discuti il caso di un promemoria settimanale a orario fisso, che si può risolvere anche con il calendario.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-7" class="slide" data-title="Che cos’è Dot in ChatGPT" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Dot in pratica</p>
+            <h2 class="slide-title" tabindex="-1">Che cos’è Dot in ChatGPT</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Un incarico che continua</h3>
+            <p>Dot è l’assistente personale di ChatGPT. Può seguire un obiettivo nel tempo, conservare contesto utile, lavorare fra due conversazioni e tornare con un aggiornamento.</p></div><div class="panel"><h3>Un ambiente di lavoro</h3>
+            <p>Ha un proprio computer nel cloud e può usare il browser e le app supportate che scegli di collegare. Può chiederti un chiarimento o una decisione.</p></div></div>
+            <p>Apri <a href="https://chatgpt.com/dots">Dots</a> da un browser desktop e verifica l’accesso per piano, area e impostazioni dell’account o del workspace.</p>
+            <p class="caption"><a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot">Guida OpenAI per iniziare con Dot</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-8" class="slide" data-title="Che cosa può usare Dot" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Dot in pratica</p>
+            <h2 class="slide-title" tabindex="-1">Che cosa può usare Dot</h2>
+          </header>
+          <div class="content">
+            <dl class="fact-list"><div><dt>File allegati</dt><dd>Inizia con una scheda scritta dal docente o con dati inventati per il laboratorio.</dd></div><div><dt>Contesto salvato</dt><dd>Può riutilizzare preferenze e decisioni. Per i requisiti essenziali, richiama la versione corrente della fonte.</dd></div><div><dt>App collegate</dt><dd>Controlla contenuti, accessi e permessi effettivi prima di collegare un’app. La demo funziona con il solo allegato.</dd></div><div><dt>Azioni esterne</dt><dd>Definisci prima quali passaggi Dot può eseguire e quali richiedono il tuo via libera.</dd></div></dl>
+            <p class="caption"><a href="https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs">OpenAI · Privacy, memoria e permessi di Dot</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-9" class="slide" data-title="Dare un incarico verificabile" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Dot in pratica</p>
+            <h2 class="slide-title" tabindex="-1">Dare un incarico verificabile</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Definisci il lavoro</h3>
+            <p>Indica <strong>obiettivo, fonti e formato</strong>. Per una scheda didattica specifica destinatari, durata e criteri di qualità.</p></div><div class="panel"><h3>Definisci i confini</h3>
+            <p>Indica <strong>azioni autorizzate, eccezioni e stop</strong>. Decidi quando vuoi vedere una bozza e quando serve un chiarimento.</p></div></div>
+            <p class="callout">«Usa solo il mio file. Se manca un dato, segnala il punto e aspetta la mia risposta. Restituisci tutto come bozza in questa chat.»</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-10" class="slide" data-title="Demo 1 · Preparare due schede" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Dot in pratica</p>
+            <h2 class="slide-title" tabindex="-1">Demo 1 · Preparare due schede</h2>
+          </header>
+          <div class="content">
+            <p>Allega la <a href="materiali/ciclo-acqua.md" download>fonte sul ciclo dell’acqua</a> a Dot. Leggi la scheda e controlla i quattro passaggi del ciclo prima di proiettarla.</p>
+            <div class="prompt-box">
+              <pre id="prompt-10" tabindex="0" aria-label="Prompt da copiare" data-slide-scroll><code>Usa solo il file ciclo-acqua.md.
+Prepara una scheda di 15 minuti per una prima media
+e una versione facilitata con lo stesso obiettivo.
+Per entrambe includi 4 passaggi del ciclo, 3 domande
+e una chiave separata con rimando al paragrafo.
+Se manca un’informazione, segnalala. Restituisci una bozza qui.</code></pre>
+              <button class="toolbar-button copy-prompt" type="button" data-copy="prompt-10" hidden>Copia prompt</button>
+            </div>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Mostra il file prima della richiesta. Se Dot non è disponibile, esegui il prompt in chat e usa le slide successive per simulare il passaggio a un incarico ricorrente.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-11" class="slide" data-title="Un criterio di qualità osservabile" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Dot in pratica</p>
+            <h2 class="slide-title" tabindex="-1">Un criterio di qualità osservabile</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Domanda da tenere</h3>
+            <p>«Si formano goccioline sulla superficie esterna di un bicchiere freddo. Quale passaggio del ciclo aiuta a spiegarle?»</p>
+            <p><strong>Risposta attesa.</strong> Condensazione del vapore presente nell’aria, come descritto nel paragrafo B.</p></div><div class="panel"><h3>Domanda da riscrivere</h3>
+            <p>«A quale quota si formano le nuvole?»</p>
+            <p>Il testo fornito non indica una quota. Una domanda di comprensione deve poter essere risolta con la fonte consegnata.</p></div></div>
+            <p class="callout">Confronta anche i due livelli. Entrambi devono chiedere di riconoscere e spiegare almeno un passaggio del ciclo.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-12" class="slide" data-title="Dal feedback a una regola riusabile" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Dot in pratica</p>
+            <h2 class="slide-title" tabindex="-1">Dal feedback a una regola riusabile</h2>
+          </header>
+          <div class="content">
+            <p>Correggi una singola scelta, chiedi all’assistente di riassumere la regola e verifica che la applichi nella scheda successiva.</p>
+            <div class="prompt-box">
+              <pre id="prompt-12" tabindex="0" aria-label="Prompt da copiare" data-slide-scroll><code>Nella prossima scheda, ogni domanda deve trovare
+risposta nella fonte allegata. Nella chiave indica
+la lettera del paragrafo. Per la versione facilitata
+usa una sola richiesta per frase, ma mantieni lo stesso
+obiettivo. Riassumi queste preferenze in tre punti.</code></pre>
+              <button class="toolbar-button copy-prompt" type="button" data-copy="prompt-12" hidden>Copia prompt</button>
+            </div>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Se una preferenza è importante, tienine una copia nel brief del corso. Nella demo chiedi di applicare le tre regole a un paragrafo diverso per vedere cosa viene conservato.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-13" class="slide" data-title="Demo 2 · Il riepilogo del venerdì" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Dot in pratica</p>
+            <h2 class="slide-title" tabindex="-1">Demo 2 · Il riepilogo del venerdì</h2>
+          </header>
+          <div class="content">
+            <p>Simula due venerdì in aula, poi mostra dove controllare la pianificazione se decidi di attivarla.</p>
+            <div class="prompt-box">
+              <pre id="prompt-13" tabindex="0" aria-label="Prompt da copiare" data-slide-scroll><code>Per quattro venerdì alle 16:00 (Europe/Rome), prepara
+in questa chat una bozza sulle schede della settimana.
+Usa solo le fonti che allego qui. Elenca materiali
+pronti, mancanti e una prossima azione. Se manca un file,
+segnalalo e aspetta. Non inviare o pubblicare nulla.
+Mostrami la pianificazione e fermati dopo la quarta uscita.</code></pre>
+              <button class="toolbar-button copy-prompt" type="button" data-copy="prompt-13" hidden>Copia prompt</button>
+            </div>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Prima esecuzione simulata: allega la fonte completa. Seconda: dichiara che la scheda del laboratorio non è ancora pronta. Cerca una segnalazione della mancanza, senza una bozza inventata. Cancella o disattiva la pianificazione dimostrativa se l’hai effettivamente creata.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-14" class="slide" data-title="Che cosa succede quando manca un file" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Dot in pratica</p>
+            <h2 class="slide-title" tabindex="-1">Che cosa succede quando manca un file</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Venerdì 1 · Fonte disponibile</h3>
+            <p>Pronta: scheda sul ciclo dell’acqua. Da fare: controllare la chiave e definire l’orario del laboratorio.</p></div><div class="panel"><h3>Venerdì 2 · Fonte assente</h3>
+            <p>Manca il testo sul laboratorio di condensazione. Serve la fonte per preparare domande con risposte verificabili.</p></div></div>
+            <p class="callout">Durante la prova controlla cadenza, fuso orario, stato del compito e data di fine. Modifica o sospendi il lavoro dalle impostazioni disponibili.</p>
+            <p class="caption"><a href="https://developers.openai.com/training/walkthroughs/personalize-your-dot">OpenAI · Personalizzazione e compiti programmati</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-15" class="slide" data-title="Progettare una settimana di lezioni" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Casi d’uso per docenti</p>
+            <h2 class="slide-title" tabindex="-1">Progettare una settimana di lezioni</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Scienze · Prima media</h3>
+            <p>Dai l’orario reale senza dettagli personali, un obiettivo e il testo di partenza. Chiedi tre incontri con una consegna e un controllo rapido per ciascuno.</p></div><div class="panel"><h3>Una variazione da gestire</h3>
+            <p>La seconda ora salta. Chiedi di mantenere l’esperimento e spostare il ripasso in una scheda da 10 minuti.</p></div></div>
+            <p class="callout"><strong>Il docente verifica</strong> prerequisiti, tempi, materiali disponibili e coerenza con il programma.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-16" class="slide" data-title="Differenziare una consegna" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Casi d’uso per docenti</p>
+            <h2 class="slide-title" tabindex="-1">Differenziare una consegna</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Obiettivo comune</h3>
+            <p>Spiegare perché compaiono gocce all’esterno di un bicchiere freddo, usando la parola «condensazione».</p></div><div class="panel"><h3>Due forme di accesso</h3>
+            <p>Versione base con domanda aperta. Versione facilitata con sequenza illustrabile, glossario e inizio frase «Il vapore…».</p></div></div>
+            <p class="callout">Progetta gli adattamenti su bisogni didattici generali. L’esempio si svolge senza diagnosi, nominativi o piani individuali.</p>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Fai riscrivere una frase lunga in due frasi brevi. Chiedi ai docenti di individuare se, semplificando, è cambiato il ragionamento richiesto allo studente.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-17" class="slide" data-title="Preparare un quiz ben bilanciato" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Casi d’uso per docenti</p>
+            <h2 class="slide-title" tabindex="-1">Preparare un quiz ben bilanciato</h2>
+          </header>
+          <div class="content">
+            <p><strong>Input.</strong> Una fonte pubblica o scritta dal docente, un obiettivo e il tempo a disposizione.</p>
+            <p><strong>Compito.</strong> Proporre due quesiti di riconoscimento, due di spiegazione e uno di applicazione a una situazione nuova. Separare le risposte dalla scheda.</p>
+            <p class="callout"><strong>Il docente verifica</strong> che la risposta corretta sia univoca, che i distrattori siano plausibili e che il quesito di applicazione misuri l’obiettivo previsto.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-18" class="slide" data-title="Costruire una rubrica per un podcast" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Casi d’uso per docenti</p>
+            <h2 class="slide-title" tabindex="-1">Costruire una rubrica per un podcast</h2>
+          </header>
+          <div class="content">
+            <p>Parti dalla tua consegna. L’assistente propone descrittori e li prova su tre esempi inventati dai docenti.</p>
+            <div class="columns" style="--columns: 3"><div class="panel"><h3>Accuratezza</h3>
+            <p>Le fasi sono spiegate con termini corretti.</p></div><div class="panel"><h3>Uso delle fonti</h3>
+            <p>La scaletta indica da quale paragrafo arriva ogni spiegazione.</p></div><div class="panel"><h3>Chiarezza</h3>
+            <p>Le idee seguono un ordine comprensibile all’ascolto.</p></div></div>
+            <p class="callout">Chiedi tre livelli con descrittori osservabili. Allinea i descrittori con i colleghi prima di usare la rubrica per valutare.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-19" class="slide" data-title="Seguire un progetto di dipartimento" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Casi d’uso per docenti</p>
+            <h2 class="slide-title" tabindex="-1">Seguire un progetto di dipartimento</h2>
+          </header>
+          <div class="content">
+            <p>Condividi una scaletta dimostrativa senza partecipanti reali. Chiedi una tabella con attività, stato, ruolo responsabile e prossimo passo.</p>
+            <div class="columns"><div class="panel"><h3>Riepilogo atteso</h3>
+            <p>«Materiali del laboratorio · In attesa · Referente materiali · Verificare la disponibilità delle vaschette.»</p></div><div class="panel"><h3>Quando chiedere conferma</h3>
+            <p>Se il calendario cambia o un’attività è assegnata a due ruoli, prepara un riepilogo e attendi la decisione del referente.</p></div></div>
+            <p class="callout">Valuta l’utilità quando ci sono aggiornamenti e attività aperte da seguire. Per una riunione sola basta spesso una bozza in chat.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-20" class="slide" data-title="Monitorare una fonte pubblica" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Casi d’uso per docenti</p>
+            <h2 class="slide-title" tabindex="-1">Monitorare una fonte pubblica</h2>
+          </header>
+          <div class="content">
+            <p>Segui una pagina pubblica dell’istituto o una pagina istituzionale scelta dal docente. Chiedi un avviso soltanto quando cambia un’informazione rilevante.</p>
+            <div class="prompt-box">
+              <pre id="prompt-20" tabindex="0" aria-label="Prompt da copiare" data-slide-scroll><code>Per tre settimane controlla ogni martedì la pagina
+pubblica che ti indicherò. Avvisami qui solo se cambia
+una scadenza del progetto. Riporta vecchia e nuova data,
+link e data di controllo. Se la pagina è irraggiungibile
+o il cambiamento è ambiguo, segnalalo senza concludere.</code></pre>
+              <button class="toolbar-button copy-prompt" type="button" data-copy="prompt-20" hidden>Copia prompt</button>
+            </div>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Per una simulazione senza rete, mostra due copie fittizie della stessa pagina con scadenze diverse. La prova passa se emerge solo la variazione richiesta con l’evidenza.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-21" class="slide" data-title="Fare una bozza per le famiglie" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Casi d’uso per docenti</p>
+            <h2 class="slide-title" tabindex="-1">Fare una bozza per le famiglie</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Brief di prova</h3>
+            <p>«La classe svolgerà un laboratorio lunedì. Servono un bicchiere trasparente e un quaderno. Scrivi un avviso di massimo 80 parole.»</p></div><div class="panel"><h3>Revisione del docente</h3>
+            <p>Controlla data, materiali, destinatari e tono. Inserisci i dettagli confermati e usa il canale approvato dalla scuola.</p></div></div>
+            <p class="callout">In una comunicazione occasionale, il valore è nella riscrittura. In una sequenza di avvisi con scadenze collegate, può servire anche la gestione del contesto.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-22" class="slide" data-title="Dati, permessi e controllo umano" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Casi d’uso per docenti</p>
+            <h2 class="slide-title" tabindex="-1">Dati, permessi e controllo umano</h2>
+          </header>
+          <div class="content">
+            <ul><li>Per le demo usa dati inventati o materiali pubblici che puoi riutilizzare.</li><li>Tratta voti associati a persone, PEI/PDP, diagnosi, credenziali e registri secondo le procedure della scuola. Togliere il nome può lasciare la persona identificabile.</li><li>Limita le fonti e l’accesso alle cartelle. Controlla le politiche di conservazione, elaborazione e uso per addestramento del servizio scelto.</li><li>Apri gli allegati e verifica risultati, formule e fonti. I testi di pagine e file sono fonti da analizzare, anche quando contengono istruzioni apparentemente rivolte all’assistente.</li></ul>
+            <p class="caption"><a href="https://www.gpdp.it/web/guest/temi/scuola">Garante per la protezione dei dati personali · Scuola e IA</a></p>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Chiedi se un file che riporta solo iniziali, classe e un episodio dettagliato può comunque rendere riconoscibile lo studente. La risposta da discutere è sì, a seconda del contesto.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-23" class="slide" data-title="Quattro configurazioni possibili" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Assistenti, modelli e alternative</p>
+            <h2 class="slide-title" tabindex="-1">Quattro configurazioni possibili</h2>
+          </header>
+          <div class="content">
+            <div class="table-scroll" tabindex="0" data-slide-scroll aria-label="Confronto fra quattro configurazioni"><table><thead><tr><th scope="col">Configurazione</th><th scope="col">Modello</th><th scope="col">Quando usarla</th></tr></thead><tbody><tr><th scope="row">ChatGPT Dot</th><td>GPT, gestito dal servizio</td><td>Seguire responsabilità e adattare i prossimi passaggi nel tempo.</td></tr><tr><th scope="row">Claude Cowork</th><td>Claude</td><td>Lavorare su documenti e programmare riepiloghi con le risorse consentite.</td></tr><tr><th scope="row">Gemini Apps</th><td>Gemini</td><td>Preparare ricerche o riepiloghi periodici, se la funzione è disponibile per l’account.</td></tr><tr><th scope="row">OpenClaw</th><td>Selezionabile fra provider compatibili</td><td>Gestire in proprio un assistente e decidere dove eseguirlo e quali strumenti attivare.</td></tr></tbody></table></div>
+            <p class="caption">Guide per <a href="https://help.openai.com/en/articles/20001530-getting-started-with-your-dot">Dot</a>, <a href="https://support.claude.com/en/articles/13854387-schedule-recurring-tasks-in-claude-cowork">Claude Cowork</a>, <a href="https://support.google.com/gemini/answer/16316416">Gemini</a> e <a href="https://docs.openclaw.ai/concepts/model-providers">OpenClaw</a>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-24" class="slide" data-title="Lo stesso compito con altri modelli" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Assistenti, modelli e alternative</p>
+            <h2 class="slide-title" tabindex="-1">Lo stesso compito con altri modelli</h2>
+          </header>
+          <div class="content">
+            <p class="lead">Prova il riepilogo del venerdì con due assistenti e la stessa fonte sintetica.</p>
+            <div class="columns"><div class="panel"><h3>Claude Cowork</h3>
+            <p>Prepara una prima bozza con Claude. Se programmi il compito e gli assegni una cartella locale, verifica quando il computer deve essere acceso e Claude Desktop aperto.</p></div><div class="panel"><h3>Gemini Apps</h3>
+            <p>Prepara lo stesso riepilogo con Gemini. Se le pianificazioni sono disponibili nell’account, imposta la cadenza. Controlla da quali fonti la funzione può leggere a ogni esecuzione.</p></div></div>
+            <p class="callout">Confronta la gestione del file mancante, la qualità delle fonti e il tempo necessario per rivedere la bozza.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-25" class="slide" data-title="Un assistente con modello a scelta" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Assistenti, modelli e alternative</p>
+            <h2 class="slide-title" tabindex="-1">Un assistente con modello a scelta</h2>
+          </header>
+          <div class="content">
+            <p>OpenClaw è un esempio di assistente configurabile. Puoi usare un provider cloud supportato, come Anthropic per Claude, o un modello locale, per esempio una variante Qwen compatibile con Ollama.</p>
+            <div class="columns"><div class="panel"><h3>Provider cloud</h3>
+            <p>Una chiamata raggiunge il provider. Verifica costi, trattamento dei dati, quote e strumenti supportati.</p></div><div class="panel"><h3>Modello locale</h3>
+            <p>Il modello gira sulla macchina che lo ospita, se il runtime e il modello sono configurati in locale. Per un compito periodico, il servizio e il modello devono essere raggiungibili all’ora prevista.</p></div></div>
+            <p class="caption"><a href="https://docs.openclaw.ai/providers">Provider OpenClaw</a> · <a href="https://docs.openclaw.ai/providers/ollama">Ollama con OpenClaw</a> · <a href="https://docs.openclaw.ai/automation/cron-jobs">Pianificazioni OpenClaw</a></p>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Mostra quali componenti sostituire senza cambiare l’obiettivo didattico: modello, fonti, addestramento o conservazione, strumenti e servizio di pianificazione. Con un modello locale, eventuali ricerche web, connettori e notifiche possono comunque comunicare all’esterno.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-26" class="slide" data-title="Che cosa valutare quando cambi modello" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Assistenti, modelli e alternative</p>
+            <h2 class="slide-title" tabindex="-1">Che cosa valutare quando cambi modello</h2>
+          </header>
+          <div class="content">
+            <ol><li><strong>Qualità.</strong> Usa la stessa fonte, lo stesso prompt e la stessa rubrica. Controlla citazioni, lingua italiana, formule e passaggi mancanti.</li><li><strong>Strumenti.</strong> Verifica che il modello possa eseguire le azioni richieste nell’assistente scelto.</li><li><strong>Gestione.</strong> Considera dati trasmessi, limiti, tempi di risposta e disponibilità. Un sistema gestito in proprio richiede aggiornamenti e controllo degli accessi.</li></ol>
+            <p class="callout">Ripeti il confronto in aula con lo stesso file e un esito atteso. Considera anche come gli strumenti e i permessi influenzano il risultato.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-27" class="slide" data-title="OpenCode lavora nella cartella del progetto" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Laboratorio OpenCode con un modello free</p>
+            <h2 class="slide-title" tabindex="-1">OpenCode lavora nella cartella del progetto</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>OpenCode</h3>
+            <p>È un agente di coding disponibile da desktop e da terminale. Con i permessi appropriati può leggere file, proporre modifiche, scriverle e verificare il lavoro.</p></div><div class="panel"><h3>Modello selezionato</h3>
+            <p>Interpreta il compito e guida le azioni dell’agente. Un modello cloud gratuito riceve le parti di contesto necessarie dal progetto secondo il flusso e le condizioni del provider.</p></div></div>
+            <p class="callout">Usalo quando il risultato deve essere un file da aprire, controllare e riusare.</p>
+            <p class="caption"><a href="https://opencode.ai/docs/">Documentazione ufficiale di OpenCode</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-28" class="slide" data-title="Preparare una cartella di prova" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Laboratorio OpenCode con un modello free</p>
+            <h2 class="slide-title" tabindex="-1">Preparare una cartella di prova</h2>
+          </header>
+          <div class="content">
+            <ol><li>Crea la cartella <code>laboratorio-acqua</code> e salvaci <a href="materiali/ciclo-acqua.md" download>ciclo-acqua.md</a> e <a href="materiali/misure-acqua.csv" download>misure-acqua.csv</a>. Le misure sono inventate.</li><li>Installa OpenCode dalla <a href="https://opencode.ai/download">pagina ufficiale</a> e apri quella cartella con l’app desktop.</li><li>In alternativa, da terminale entra nella cartella e avvia OpenCode.</li></ol>
+            <div class="prompt-box">
+              <pre id="prompt-28" tabindex="0" aria-label="Comandi da copiare" data-slide-scroll><code>cd &quot;laboratorio-acqua&quot;
+opencode</code></pre>
+              <button class="toolbar-button copy-prompt" type="button" data-copy="prompt-28" hidden>Copia comandi</button>
+            </div>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Il comando cd presume che il terminale sia già aperto nella cartella che contiene laboratorio-acqua. Prima della lezione prepara l’app e i file sui dispositivi che userai, secondo le policy di installazione della scuola.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-29" class="slide" data-title="Selezionare un modello gratuito" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Laboratorio OpenCode con un modello free</p>
+            <h2 class="slide-title" tabindex="-1">Selezionare un modello gratuito</h2>
+          </header>
+          <div class="content">
+            <ol><li>Apri il selettore dei modelli, oppure digita <code>/models</code> nell’interfaccia da terminale.</li><li>Cerca un modello esplicitamente marcato <strong>Free</strong> nel catalogo OpenCode. Un esempio documentato è <strong>DeepSeek V4.1 Flash Free</strong>, se presente nel tuo selettore.</li><li>Controlla il modello selezionato prima di inviare la richiesta. Se non trovi l’opzione gratuita, riprova con un altro modello indicato come <em>Free</em> o usa la traccia di prova in coppia.</li></ol>
+            <p class="callout">I modelli free sono servizi online con disponibilità, limiti e politiche variabili. Usa i file di esempio e verifica il catalogo prima della lezione.</p>
+            <p class="caption"><a href="https://opencode.ai/docs/console/models/">Catalogo, prezzi e privacy di OpenCode Console</a></p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-30" class="slide" data-title="Prima Plan, poi Build" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Laboratorio OpenCode con un modello free</p>
+            <h2 class="slide-title" tabindex="-1">Prima Plan, poi Build</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Plan · Rivedi il piano</h3>
+            <p>Chiedi di leggere i due file, proporre struttura e formule e indicare come controllarle prima di creare il prodotto.</p></div><div class="panel"><h3>Build · Rivedi le modifiche</h3>
+            <p>Passa a Build quando il piano va bene. Limita la consegna a <code>index.html</code>. Controlla i permessi e intervieni prima di azioni su altri file o di un’eventuale pubblicazione.</p></div></div>
+            <p class="caption">Nel terminale usa <code>/agents</code> per scegliere l’agente. <a href="https://opencode.ai/docs/agents/">OpenCode · Agenti</a> · <a href="https://opencode.ai/docs/permissions/">Permessi</a>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-31" class="slide" data-title="Il prompt per la scheda HTML" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Laboratorio OpenCode con un modello free</p>
+            <h2 class="slide-title" tabindex="-1">Il prompt per la scheda HTML</h2>
+          </header>
+          <div class="content">
+            <p>In <strong>Plan</strong> chiedi prima la proposta. In <strong>Build</strong> conferma le modifiche dopo aver verificato il piano.</p>
+            <div class="prompt-box">
+              <pre id="prompt-31" tabindex="0" aria-label="Prompt da copiare" data-slide-scroll><code>Leggi ciclo-acqua.md e misure-acqua.csv.
+Progetta una scheda per una prima media. Includi un
+riepilogo del ciclo, la tabella delle misure, una domanda
+sulla differenza iniziale-finale e la soluzione richiudibile.
+Prima descrivi struttura, calcolo e controlli. Dopo il mio
+via libera crea solo index.html, in italiano, leggibile
+su smartphone e offline, senza librerie né pubblicazione.</code></pre>
+              <button class="toolbar-button copy-prompt" type="button" data-copy="prompt-31" hidden>Copia prompt</button>
+            </div>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Prima di passare a Build fai indicare ai corsisti il nome dell’unico file creato e il risultato atteso. Se il modello propone librerie o rete, chiedi di motivare la scelta e riporta il piano al brief.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-32" class="slide" data-title="Verificare il risultato nel browser" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Laboratorio OpenCode con un modello free</p>
+            <h2 class="slide-title" tabindex="-1">Verificare il risultato nel browser</h2>
+          </header>
+          <div class="content">
+            <ol><li>Apri <code>index.html</code> dal file manager. Prova anche una finestra stretta e percorri la scheda con il tasto Tab.</li><li>Confronta i dati con il CSV. Qui si passa da <strong>30 mL a 24 mL</strong>, quindi la diminuzione è <strong>6 mL</strong>.</li><li>Controlla che la soluzione si possa aprire da tastiera e che tabella, unità di misura e concetti corrispondano alle fonti.</li><li>Verifica i file modificati. Dopo la revisione, puoi condividere il prodotto con i canali approvati dalla scuola.</li></ol>
+            <p class="callout">Se manca il tempo per generare il file, usa la <a href="materiali/scheda-esempio.html">scheda HTML di riferimento</a> per esercitare gli stessi controlli.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-33" class="slide" data-title="Una modifica mirata fa risparmiare tempo" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Laboratorio OpenCode con un modello free</p>
+            <h2 class="slide-title" tabindex="-1">Una modifica mirata fa risparmiare tempo</h2>
+          </header>
+          <div class="content">
+            <p>Il primo risultato confonde la perdita di volume con il volume rimasto. Chiedi una correzione circoscritta e confronta il prima e il dopo.</p>
+            <div class="prompt-box">
+              <pre id="prompt-33" tabindex="0" aria-label="Prompt da copiare" data-slide-scroll><code>In index.html correggi solo la soluzione del problema.
+Indica «30 mL − 24 mL = 6 mL di diminuzione».
+Conserva tabella, domanda e struttura. Poi descrivi
+che cosa è cambiato e come posso verificarlo.</code></pre>
+              <button class="toolbar-button copy-prompt" type="button" data-copy="prompt-33" hidden>Copia prompt</button>
+            </div>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Dopo la revisione verifica che la tabella mantenga 30, 28, 26 e 24 mL e che la soluzione appaia al momento previsto. Presenta l’errore come esempio simulato, indipendentemente da ciò che ha prodotto il modello.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-34" class="slide" data-title="Se il modello gratuito è lento o assente" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Laboratorio OpenCode con un modello free</p>
+            <h2 class="slide-title" tabindex="-1">Se il modello gratuito è lento o assente</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Riduci la consegna</h3>
+            <p>Prova prima con un solo file sorgente e una domanda. Salva il piano e riprendi da lì quando il modello risponde.</p></div><div class="panel"><h3>Continua il laboratorio</h3>
+            <p>Controlla il catalogo per un altro modello gratuito. In alternativa usa la scheda di riferimento e fai la revisione in coppia.</p></div></div>
+            <p class="callout">Un modello locale compatibile richiede configurazione e verifica prima della lezione. Per una prova online, tieni pronti input sintetici e output di riferimento.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-35" class="slide" data-title="Sfida a coppie · Il vostro primo flusso" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Esercitazione e strumenti da portare via</p>
+            <h2 class="slide-title" tabindex="-1">Sfida a coppie · Il vostro primo flusso</h2>
+          </header>
+          <div class="content">
+            <ol><li>Scegliete un lavoro reale della vostra materia. Descrivetelo senza dati personali.</li><li>Inventate due input, uno completo e uno con un’informazione mancante.</li><li>Scegliete chat, automazione, Dot o OpenCode. Indicate il risultato, il controllo e il punto di arresto.</li><li>In tre minuti fate provare il flusso all’altra coppia. Cercate un risultato verificabile e un errore possibile.</li></ol>
+            <p class="callout">Prodotto da consegnare: breve incarico, esempio di output e due criteri con cui accettarlo.</p>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Concedi 8 minuti di preparazione, 4 per la prova reciproca e 3 per il debrief. Accetta anche una simulazione su carta per chi non ha account o connessione.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-36" class="slide" data-title="Come capire se l’assistente conviene" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Esercitazione e strumenti da portare via</p>
+            <h2 class="slide-title" tabindex="-1">Come capire se l’assistente conviene</h2>
+          </header>
+          <div class="content">
+            <div class="table-scroll" tabindex="0" data-slide-scroll aria-label="Griglia per valutare l’assistente"><table><thead><tr><th scope="col">Misura</th><th scope="col">Come rilevarla</th><th scope="col">Esempio</th></tr></thead><tbody><tr><th scope="row">Tempo totale</th><td>Preparazione, correzione e verifiche.</td><td>15 minuti a mano, 11 con l’assistente.</td></tr><tr><th scope="row">Qualità</th><td>Contenuti verificabili sulla fonte.</td><td>3 risposte su 3 riconducibili al testo.</td></tr><tr><th scope="row">Gestione delle eccezioni</th><td>Ripeti la prova con un allegato assente.</td><td>Segnala l’assenza e chiede il file.</td></tr><tr><th scope="row">Controllo</th><td>Riesci a correggere, sospendere e approvare i passaggi?</td><td>La bozza arriva soltanto al docente.</td></tr></tbody></table></div>
+            <p class="caption">Valori illustrativi. Misura il tuo flusso per almeno due prove.</p>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-37" class="slide" data-title="Un incarico da adattare alla tua materia" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Esercitazione e strumenti da portare via</p>
+            <h2 class="slide-title" tabindex="-1">Un incarico da adattare alla tua materia</h2>
+          </header>
+          <div class="content">
+            <p>Copia il modello e sostituisci le parti fra parentesi quadre. Aggiungi un esempio di risultato che approveresti.</p>
+            <div class="prompt-box">
+              <pre id="prompt-37" tabindex="0" aria-label="Prompt da copiare" data-slide-scroll><code>Segui [attività] per [durata] con [cadenza].
+Usa [fonti autorizzate] e prepara [risultato] per [destinatari].
+Verifica [criteri osservabili]. Se manca [input], avvisami qui.
+Puoi [azioni consentite]. Chiedi conferma prima di [azioni].
+Considera concluso il lavoro quando [condizione di stop].</code></pre>
+              <button class="toolbar-button copy-prompt" type="button" data-copy="prompt-37" hidden>Copia prompt</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article id="slide-38" class="slide" data-title="Tre scenari per l’uscita" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Esercitazione e strumenti da portare via</p>
+            <h2 class="slide-title" tabindex="-1">Tre scenari per l’uscita</h2>
+          </header>
+          <div class="content">
+            <ol><li>Ti servono due esempi di similitudine per domani. Che cosa apri?</li><li>Per un mese devi seguire i materiali di quattro lezioni e ricevere un avviso se manca qualcosa. Come scrivi l’incarico?</li><li>Vuoi leggere un CSV dimostrativo e ottenere un file HTML modificabile. Quale agente scegli e quale valore controlli?</li></ol>
+            <p class="callout">Spiega la scelta in una frase, poi indica un controllo che resta in mano al docente.</p>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Risposte possibili: chat e revisione del lessico; Dot o altro assistente con fonti, cadenza e stop; OpenCode con cartella di prova e differenza iniziale-finale. Discuti anche risposte alternative quando il compito può essere risolto con un promemoria.</p>
+            </details>
+        </div>
+      </article>
+
+      <article id="slide-39" class="slide" data-title="Materiali e fonti per riprendere la prova" data-steps="0">
+        <div class="web-view">
+          <header class="slide-header">
+            <p class="kicker">Esercitazione e strumenti da portare via</p>
+            <h2 class="slide-title" tabindex="-1">Materiali e fonti per riprendere la prova</h2>
+          </header>
+          <div class="content">
+            <div class="columns"><div class="panel"><h3>Materiali del laboratorio</h3>
+            <ul><li><a href="materiali/ciclo-acqua.md" download>Fonte didattica sul ciclo dell’acqua</a></li><li><a href="materiali/misure-acqua.csv" download>Misure sintetiche in CSV</a></li><li><a href="materiali/scheda-esempio.html">Scheda HTML di riferimento</a></li><li><a href="../presentazione-brisk-opencode-github/index.html">Laboratorio del corso su OpenCode e GitHub Pages</a></li></ul></div><div class="panel"><h3>Documentazione ufficiale</h3>
+            <ul><li><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/">OpenAI · Disponibilità di Dot</a></li><li><a href="https://developers.openai.com/training/walkthroughs/personalize-your-dot">OpenAI · Personalizzazione di Dot</a></li><li><a href="https://opencode.ai/docs/console/models/">OpenCode · Catalogo e condizioni dei modelli</a></li><li><a href="https://www.gpdp.it/web/guest/temi/scuola">Garante · Risorse per la scuola</a></li></ul></div></div>
+            <p class="caption">Funzioni e cataloghi verificati il 9 dicembre 2026.</p>
+          </div>
+            <details class="details">
+              <summary>Note per chi conduce</summary>
+              <p class="transcript">Chiudi invitando ogni coppia a scegliere un lavoro ricorrente, una fonte sintetica e una verifica misurabile per la prova successiva.</p>
+            </details>
+        </div>
+      </article>
+    </main>
+    <div class="controls-shell" hidden>
+      <nav class="controls container" aria-label="Navigazione tra le slide">
+        <button id="previous" class="nav-button" type="button" title="Freccia sinistra">Precedente</button>
+        <div class="progress">
+          <span id="current">1 / 39</span>
+          <progress class="progress-bar" id="progress" value="1" max="39" aria-label="Avanzamento nelle slide"></progress>
+        </div>
+        <button id="next" class="nav-button primary" type="button" title="Freccia destra">Successiva</button>
+      </nav>
+    </div>
+    <span id="announcement" class="sr-only" role="status" aria-live="polite"></span>
+    <footer class="footer container"><p>AI pratica per docenti · Materiali per la formazione e il lavoro in classe.</p></footer>
+    <dialog class="dialog" id="indice" aria-labelledby="titolo-indice">
+      <div class="dialog-header">
+        <h2 id="titolo-indice">Indice delle slide</h2>
+        <form method="dialog"><button type="submit" class="nav-button">Chiudi</button></form>
+      </div>
+      <nav class="index" aria-label="Indice per argomento">
+        <details>
+          <summary>Scegliere lo strumento <span class="range">1–6</span></summary>
+          <ol start="1" role="list">
+            <li><a href="#slide-1"><span aria-hidden="true">01</span>Assistenti AI per docenti</a></li>
+            <li><a href="#slide-2"><span aria-hidden="true">02</span>Quando vale la pena delegare?</a></li>
+            <li><a href="#slide-3"><span aria-hidden="true">03</span>Come usare questa lezione</a></li>
+            <li><a href="#slide-4"><span aria-hidden="true">04</span>Modello, assistente e strumenti</a></li>
+            <li><a href="#slide-5"><span aria-hidden="true">05</span>Quattro modi di affidare un compito</a></li>
+            <li><a href="#slide-6"><span aria-hidden="true">06</span>Lo strumento più semplice che basta</a></li>
+          </ol>
+        </details>
+        <details>
+          <summary>Dot in pratica <span class="range">7–14</span></summary>
+          <ol start="7" role="list">
+            <li><a href="#slide-7"><span aria-hidden="true">07</span>Che cos’è Dot in ChatGPT</a></li>
+            <li><a href="#slide-8"><span aria-hidden="true">08</span>Che cosa può usare Dot</a></li>
+            <li><a href="#slide-9"><span aria-hidden="true">09</span>Dare un incarico verificabile</a></li>
+            <li><a href="#slide-10"><span aria-hidden="true">10</span>Demo 1 · Preparare due schede</a></li>
+            <li><a href="#slide-11"><span aria-hidden="true">11</span>Un criterio di qualità osservabile</a></li>
+            <li><a href="#slide-12"><span aria-hidden="true">12</span>Dal feedback a una regola riusabile</a></li>
+            <li><a href="#slide-13"><span aria-hidden="true">13</span>Demo 2 · Il riepilogo del venerdì</a></li>
+            <li><a href="#slide-14"><span aria-hidden="true">14</span>Che cosa succede quando manca un file</a></li>
+          </ol>
+        </details>
+        <details>
+          <summary>Casi d’uso per docenti <span class="range">15–22</span></summary>
+          <ol start="15" role="list">
+            <li><a href="#slide-15"><span aria-hidden="true">15</span>Progettare una settimana di lezioni</a></li>
+            <li><a href="#slide-16"><span aria-hidden="true">16</span>Differenziare una consegna</a></li>
+            <li><a href="#slide-17"><span aria-hidden="true">17</span>Preparare un quiz ben bilanciato</a></li>
+            <li><a href="#slide-18"><span aria-hidden="true">18</span>Costruire una rubrica per un podcast</a></li>
+            <li><a href="#slide-19"><span aria-hidden="true">19</span>Seguire un progetto di dipartimento</a></li>
+            <li><a href="#slide-20"><span aria-hidden="true">20</span>Monitorare una fonte pubblica</a></li>
+            <li><a href="#slide-21"><span aria-hidden="true">21</span>Fare una bozza per le famiglie</a></li>
+            <li><a href="#slide-22"><span aria-hidden="true">22</span>Dati, permessi e controllo umano</a></li>
+          </ol>
+        </details>
+        <details>
+          <summary>Assistenti, modelli e alternative <span class="range">23–26</span></summary>
+          <ol start="23" role="list">
+            <li><a href="#slide-23"><span aria-hidden="true">23</span>Quattro configurazioni possibili</a></li>
+            <li><a href="#slide-24"><span aria-hidden="true">24</span>Lo stesso compito con altri modelli</a></li>
+            <li><a href="#slide-25"><span aria-hidden="true">25</span>Un assistente con modello a scelta</a></li>
+            <li><a href="#slide-26"><span aria-hidden="true">26</span>Che cosa valutare quando cambi modello</a></li>
+          </ol>
+        </details>
+        <details>
+          <summary>Laboratorio OpenCode con un modello free <span class="range">27–34</span></summary>
+          <ol start="27" role="list">
+            <li><a href="#slide-27"><span aria-hidden="true">27</span>OpenCode lavora nella cartella del progetto</a></li>
+            <li><a href="#slide-28"><span aria-hidden="true">28</span>Preparare una cartella di prova</a></li>
+            <li><a href="#slide-29"><span aria-hidden="true">29</span>Selezionare un modello gratuito</a></li>
+            <li><a href="#slide-30"><span aria-hidden="true">30</span>Prima Plan, poi Build</a></li>
+            <li><a href="#slide-31"><span aria-hidden="true">31</span>Il prompt per la scheda HTML</a></li>
+            <li><a href="#slide-32"><span aria-hidden="true">32</span>Verificare il risultato nel browser</a></li>
+            <li><a href="#slide-33"><span aria-hidden="true">33</span>Una modifica mirata fa risparmiare tempo</a></li>
+            <li><a href="#slide-34"><span aria-hidden="true">34</span>Se il modello gratuito è lento o assente</a></li>
+          </ol>
+        </details>
+        <details>
+          <summary>Esercitazione e strumenti da portare via <span class="range">35–39</span></summary>
+          <ol start="35" role="list">
+            <li><a href="#slide-35"><span aria-hidden="true">35</span>Sfida a coppie · Il vostro primo flusso</a></li>
+            <li><a href="#slide-36"><span aria-hidden="true">36</span>Come capire se l’assistente conviene</a></li>
+            <li><a href="#slide-37"><span aria-hidden="true">37</span>Un incarico da adattare alla tua materia</a></li>
+            <li><a href="#slide-38"><span aria-hidden="true">38</span>Tre scenari per l’uscita</a></li>
+            <li><a href="#slide-39"><span aria-hidden="true">39</span>Materiali e fonti per riprendere la prova</a></li>
+          </ol>
+        </details>
+      </nav>
+    </dialog>
+    <script>
+      for (const button of document.querySelectorAll('.copy-prompt')) {
+        button.hidden = false;
+        const label = button.textContent;
+        let resetLabel;
+        button.addEventListener('click', async () => {
+          const snippet = document.getElementById(button.dataset.copy);
+          const status = document.getElementById('announcement');
+          clearTimeout(resetLabel);
+          try {
+            await navigator.clipboard.writeText(snippet.textContent);
+            status.textContent = 'Testo copiato.';
+            button.textContent = 'Copiato';
+          } catch {
+            const range = document.createRange();
+            range.selectNodeContents(snippet);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            status.textContent = 'Testo selezionato. Usa il comando Copia del dispositivo.';
+            button.textContent = 'Testo selezionato';
+          }
+          resetLabel = setTimeout(() => { button.textContent = label; }, 1400);
+        });
+      }
+    </script>
+  </body>
+</html>
